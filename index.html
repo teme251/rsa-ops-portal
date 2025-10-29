@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ops Portal — RSA Ratings (1–10)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ops Portal — RSA Ratings</h1>
+    <p class="sub">Add / select RSAs → rate (1–10) → submit. After submit, you’ll return here. Results appear on the separate public dashboard.</p>
+  </header>
+  <div class="container">
+    <div class="card">
+      <div class="row">
+        <input id="newRsaName" type="text" placeholder="Add RSA by name (e.g., Li Wei)" />
+        <select id="newRsaShift">
+          <option value="Morning">Morning</option>
+          <option value="Evening">Evening</option>
+          <option value="Overnight">Overnight</option>
+        </select>
+        <button class="primary" id="addRsaBtn">Add RSA</button>
+        <button class="ghost" id="clearAllBtn">Clear All (local)</button>
+      </div>
+      <p class="hl">This page stores your RSA list locally in your browser (no login). You can remove or re-add anytime.</p>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Your RSA List</h3>
+        <input id="search" type="search" placeholder="Search RSA…" />
+      </div>
+      <table class="table" id="rsaTable">
+        <thead><tr><th>Associate</th><th>Shift</th><th>Actions</th></tr></thead>
+        <tbody id="rsaBody"></tbody>
+      </table>
+      <p id="empty" style="color:#64748b;margin:8px 0 0">No RSAs yet — add a name above.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Settings</h3>
+      <div class="row">
+        <input id="apiUrl" type="text" placeholder="Paste your Google Apps Script Web App URL (POST/GET)" style="flex:1">
+        <input id="apiKey" type="text" placeholder="API key (optional)" style="min-width:220px">
+      </div>
+      <p class="hl">Leave blank to test locally — submissions will appear only in your browser console.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+  <script src="ops.js"></script>
+</body>
+</html>
